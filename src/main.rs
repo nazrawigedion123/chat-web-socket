@@ -13,10 +13,7 @@ use tokio::{
 use tokio_util::codec::{FramedRead, FramedWrite, LinesCodec};
 
 const HELP_MSG: &str = include_str!("help.txt");
-pub static ADJECTIVES: [&str; 6] = [
-    "Mushy", "Starry", "Peaceful", "Phony", "Amazing", "Queasy",
-    // ...
-];
+
 
 #[derive(Clone)]
 struct Names(Arc<Mutex<HashSet<String>>>);
@@ -44,10 +41,7 @@ impl Names {
     }
 }
 
-pub static ANIMALS: [&str; 6] = [
-    "Owl", "Mantis", "Gopher", "Robin", "Vulture", "Prawn",
-    // ...
-];
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let server = TcpListener::bind("127.0.0.1:42069").await?;
