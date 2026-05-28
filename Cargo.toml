@@ -1,0 +1,15 @@
+[package]
+name = "web-socket"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# The async runtime, enabling network sockets (net) and macro support for #[tokio::main]
+tokio = { version = "1.52.3", features = ["full"] }
+
+# Idiomatic, easy-to-use error handling wrapper for the anyhow::Result return type
+anyhow = "1.0"
+futures = "0.3.32"
+tokio-util = {version="0.7.18", features=["codec"]}
+fastrand = "2.4.1"
