@@ -1,14 +1,11 @@
 use std::{
     collections::HashSet,
-    fmt::format,
     io::{self, Write},
-    ops::ControlFlow::Continue,
     sync::{Arc, Mutex},
 };
 
 use futures::{SinkExt, StreamExt};
 use tokio::{
-    io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
     sync::broadcast,
     sync::broadcast::Sender,
@@ -63,70 +60,6 @@ async fn main() -> anyhow::Result<()> {
     }
 }
 
-// async fn handle_user(mut tcp: TcpStream, tx: Sender<String>) -> anyhow::Result<()> {
-//     let (reader, writer) = tcp.split();
-//     let mut stream = FramedRead::new(reader, LinesCodec::new());
-//     let mut sink = FramedWrite::new(writer, LinesCodec::new());
-//     // let mut line = String::from_utf8(buffer[..n].to_vec())?;
-
-//     let mut rx = tx.subscribe();
-
-//     // // line.pop();
-//     // // line.pop();
-//     // line.push_str(" ❤️\n");
-//     // let _ = tcp.write(line.as_bytes()).await?;
-//     sink.send(HELP_MSG).await?;
-//     loop {
-//         tokio::select! {
-//             Some(result) =stream.next()=>{
-//                 match result{
-//                     Ok(user_msg)=>{
-//                          if user_msg.starts_with("/help") {
-//             sink.send(HELP_MSG).await?;
-//         } else if user_msg.starts_with("/quit") {
-//             break;
-//         } else {
-//             user_msg.push_str(" ❤️\n");
-//             sink.send(user_msg).await?;
-//             let peer_msg = rx.recv().await?;
-//             sink.send(peer_msg).await?;
-//         }
-
-//                     }
-
-//                 }
-//                 Err(_) => break,
-
-//             }
-//             msg_result = rx.recv() => {
-//                 match msg_result {
-//                     Ok(peer_msg) => {
-//                         // Send the broadcasted message out to this user's terminal
-//                         sink.send(peer_msg).await?;
-//                     }
-//                     Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => {
-//                         // User fell behind, ignore or handle lag
-//                     }
-//                     Err(_) => break, // Channel closed
-//                 }
-//             }
-
-//         }
-//     }
-//     // while let Some(Ok(mut user_msg)) = stream.next().await {
-//     //     if user_msg.starts_with("/help") {
-//     //         sink.send(HELP_MSG).await?;
-//     //     } else if user_msg.starts_with("/quit") {
-//     //         break;
-//     //     } else {
-//     //         user_msg.push_str(" ❤️\n");
-//     //         sink.send(user_msg).await?;
-//     //         let peer_msg = rx.recv().await?;
-//     //         sink.send(peer_msg).await?;
-//     //     }
-//     // }
-//     Ok(())
-// }
 async fn handle_user(mut tcp: TcpStream, tx: Sender<String>, names: Names) -> anyhow::Result<()> {
     let (reader, writer) = tcp.split();
     let mut stream = FramedRead::new(reader, LinesCodec::new());
